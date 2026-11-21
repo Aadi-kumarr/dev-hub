@@ -1,4 +1,4 @@
-import { ChartCandlestick, Wallet, type LucideIcon } from "lucide-react";
+import { ChartCandlestick, Fuel, Wallet, type LucideIcon } from "lucide-react";
 
 export type HubApp = {
   /** Also the hub route: id "fintra" opens at /fintra. */
@@ -39,5 +39,14 @@ export const apps: HubApp[] = [
     port: 5173,
     accent: "#f5b544",
     icon: ChartCandlestick,
+  },
+  {
+    id: "throttle",
+    name: "Throttle",
+    tagline: "Fuel fill-ups, mileage and cost per km for the Royal Enfield.",
+    url: "http://localhost:8600",
+    port: 8600,
+    accent: "#f97316",
+    icon: Fuel,
   },
 ];

@@ -3,13 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Starts Fintra, Nivesh Control Room and the hub together.",
+  "description": "Starts Fintra, Nivesh Control Room, Throttle and the hub together.",
   "scripts": {
-    "prestart": "node scripts/check-mongo.mjs",
+    "prestart": "node scripts/check-mongo.mjs && node scripts/check-postgres.mjs",
     "start": "node scripts/start-all.mjs",
     "app:fintra": "cd Fintra && npm run dev",
     "app:nivesh-api": "cd Nivesh-control-room\\backend && .venv\\Scripts\\python -m uvicorn app.main:app --port 8000",
     "app:nivesh-ui": "cd Nivesh-control-room\\frontend && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+    "app:throttle": "cd throttle && node scripts/migrate.js && npm run dev",
     "app:hub": "cd hub && npm run dev",
     "open-when-ready": "node scripts/open-when-ready.mjs"
   },

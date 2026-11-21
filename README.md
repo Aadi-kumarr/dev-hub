@@ -1,6 +1,6 @@
 # Dev Hub
 
-One launcher for Fintra and Nivesh Control Room. The hub only opens and embeds the apps:
+One launcher for Fintra, Nivesh Control Room and Throttle. The hub only opens and embeds the apps:
 it has no backend and never reads their data.
 
 ## Start
@@ -11,7 +11,7 @@ Double-click `start-all.bat`, or run this in this folder:
 npm start
 ```
 
-It checks MongoDB, starts everything, waits for the apps to answer, then opens
+It checks MongoDB and PostgreSQL, runs Throttle's pending migrations, starts everything, waits for the apps to answer, then opens
 http://localhost:4000. Press Ctrl+C to stop everything, or close the window.
 
 If an app doesn't answer within 2 minutes, the hub opens anyway and the window names what's
@@ -34,6 +34,11 @@ npm install
 If MongoDB is stopped, the launcher tries to start the `MongoDB` service. That needs
 administrator rights, so if it can't, run `net start MongoDB` in an administrator terminal.
 
+Throttle needs PostgreSQL 17 running as the `postgresql-x64-17` Windows service. The launcher
+only checks that it's listening and stops with a message if it isn't: start it from Services, or
+run `net start postgresql-x64-17` in an administrator terminal. Throttle keeps its own database;
+nothing is shared with the other apps.
+
 ## Ports
 
 | Service    | Port  | Address                |
@@ -42,7 +47,9 @@ administrator rights, so if it can't, run `net start MongoDB` in an administrato
 | Fintra     | 3000  | http://localhost:3000  |
 | Nivesh UI  | 5173  | http://localhost:5173  |
 | Nivesh API | 8000  | Used by the Nivesh UI  |
+| Throttle   | 8600  | http://localhost:8600  |
 | MongoDB    | 27017 | Windows service        |
+| PostgreSQL | 5432  | Windows service        |
 
 ## Keyboard
 
@@ -72,9 +79,9 @@ app. Use the left rail, which is always clickable.
    },
    ```
 
-2. To start it with everything else, edit the root `package.json`: add an `app:notes` script,
-   then add `"npm:app:notes"` plus a name and colour to the `start` script.
-3. Add the app to `resources` in `scripts/open-when-ready.mjs`.
+2. To start it with everything else, add an `app:notes` script to the root `package.json`,
+   then add it to `services` in `scripts/start-all.mjs` with a name, log file and colour.
+3. Add the app's port to `services` in `scripts/open-when-ready.mjs`.
 
 Use `localhost` in `url`, not `127.0.0.1`. The app must also allow being shown in an iframe.
 

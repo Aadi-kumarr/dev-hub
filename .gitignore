@@ -1,15 +1,26 @@
 # Generated
 node_modules/
 hub/dist/
+dist/
+build/
+.next/
+*.tsbuildinfo
+AGENTS.md
+
+# Secrets
+.env
+.env.*
+!.env.example
 
 # Local backups and logs
 _safety/
 .gstack/
 logs/
 
-# The two apps are separate git repos
+# The apps are separate git repos
 Fintra/
 Nivesh-control-room/
+throttle/
 
 # Other projects in this folder, also separate git repos
 ai-job-search/

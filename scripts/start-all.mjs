@@ -24,6 +24,7 @@ const services = [
   { name: "FINTRA", log: "fintra", script: "app:fintra", prefixColor: "green.bold" },
   { name: "NIVESH-API", log: "nivesh-api", script: "app:nivesh-api", prefixColor: "yellow.bold" },
   { name: "NIVESH-UI", log: "nivesh-ui", script: "app:nivesh-ui", prefixColor: "yellow.bold" },
+  { name: "THROTTLE", log: "throttle", script: "app:throttle", prefixColor: "magenta.bold" },
   { name: "HUB", log: "hub", script: "app:hub", prefixColor: "cyan.bold" },
   { name: "READY", log: "ready", script: "open-when-ready", prefixColor: "gray" },
 ];

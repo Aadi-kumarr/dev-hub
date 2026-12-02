@@ -13,6 +13,7 @@ const services = [
   { name: "Nivesh API", port: 8000, resource: "tcp:127.0.0.1:8000" },
   { name: "Nivesh UI", port: 5173, resource: "http-get://127.0.0.1:5173" },
   { name: "Throttle", port: 8600, resource: "http-get://127.0.0.1:8600" },
+  { name: "Lockr", port: 8700, resource: "http-get://127.0.0.1:8700/health" },
   { name: "Hub", port: 4000, resource: "http-get://127.0.0.1:4000" },
 ];
 

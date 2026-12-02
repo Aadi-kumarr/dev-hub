@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4000 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4000 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4000 --strictPort",
+    "auth": "node --env-file=server/.env server/auth.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "framer-motion": "^14.10.1",
     "lucide-react": "^1.70.0",
+    "mongodb": "^7.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5"

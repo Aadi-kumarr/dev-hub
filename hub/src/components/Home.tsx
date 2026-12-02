@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, LogOut } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { apps, hub, type HubApp } from "../apps.config";
 import { useAppStatus } from "../lib/appStatus";
+import { useAuth, useUser } from "../lib/auth";
 import { getMarketStatus, markets, type Market } from "../lib/markets";
 import { CursorGrid } from "./CursorGrid";
 import { STATUS_LABELS, StatusDot } from "./StatusDot";
@@ -101,6 +102,8 @@ function AppCard({ app, index }: { app: HubApp; index: number }) {
 
 export function Home({ onOpenPalette }: { onOpenPalette: () => void }) {
   const now = useNow();
+  const user = useUser();
+  const { signOut } = useAuth();
 
   return (
     <>
@@ -113,17 +116,28 @@ export function Home({ onOpenPalette }: { onOpenPalette: () => void }) {
       >
         <motion.header variants={rise} className="flex items-center justify-between gap-6">
           <p className="text-sm font-medium tracking-tight">{hub.name}</p>
-          <p className="numeric text-sm">
-            {timeFormat.format(now)}
-            <span className="ml-2 text-muted">IST</span>
-          </p>
+          <div className="flex items-center gap-5">
+            <p className="numeric text-sm">
+              {timeFormat.format(now)}
+              <span className="ml-2 text-muted">IST</span>
+            </p>
+            <button
+              type="button"
+              onClick={signOut}
+              title={`Signed in as ${user.email}`}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
+            >
+              <LogOut size={14} />
+              Sign out
+            </button>
+          </div>
         </motion.header>
 
         <div aria-hidden className="min-h-14 flex-1" />
 
         <section className="text-center">
           <motion.h1 variants={rise} className="hero-title font-medium">
-            {greeting(now)}, {hub.userName}
+            {greeting(now)}, {user.name}
           </motion.h1>
           <motion.p variants={rise} className="mt-5 text-lg text-muted">
             {dateFormat.format(now)}

@@ -21,6 +21,7 @@ logs/
 Fintra/
 Nivesh-control-room/
 throttle/
+lockr/
 
 # Other projects in this folder, also separate git repos
 ai-job-search/

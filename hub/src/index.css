@@ -155,3 +155,57 @@ body {
     transform: none;
   }
 }
+
+/* Sign-in screen ------------------------------------------------------------------- */
+
+.auth-panel {
+  background: var(--color-panel);
+}
+
+/* Soft colour wash in the three app accents, plus a faint grid that fades out. */
+.auth-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px circle at 15% 12%, rgb(52 211 153 / 0.14), transparent 60%),
+    radial-gradient(560px circle at 90% 55%, rgb(245 181 68 / 0.1), transparent 60%),
+    radial-gradient(520px circle at 30% 105%, rgb(249 115 22 / 0.12), transparent 60%);
+}
+
+.auth-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.auth-glow-mobile {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at 50% 0%, rgb(52 211 153 / 0.1), transparent 70%);
+}
+
+.auth-rise {
+  animation: auth-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-rise {
+    animation: none;
+  }
+}

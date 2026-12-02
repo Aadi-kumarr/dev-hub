@@ -1,13 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { apps, hub, type HubApp } from "./apps.config";
 import { AppFrame } from "./components/AppFrame";
-import { CommandPalette } from "./components/CommandPalette";
-import { Home } from "./components/Home";
 import { LauncherDown } from "./components/LauncherDown";
 import { Rail } from "./components/Rail";
 import { useShortcuts } from "./lib/useShortcuts";
+
+const loadCommandPalette = () => import("./components/CommandPalette");
+const loadHome = () => import("./components/Home");
+const CommandPalette = lazy(() => loadCommandPalette().then((m) => ({ default: m.CommandPalette })));
+const Home = lazy(() => loadHome().then((m) => ({ default: m.Home })));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -20,6 +23,20 @@ export default function App() {
   const [visited, setVisited] = useState<HubApp[]>([]);
   const [reloads, setReloads] = useState<Record<string, number>>({});
   const [paletteOpen, setPaletteOpen] = useState(false);
+  // The palette is fetched the first time it opens and stays mounted after that, so its
+  // close animation still plays.
+  const [paletteMounted, setPaletteMounted] = useState(false);
+  if (paletteOpen && !paletteMounted) setPaletteMounted(true);
+
+  // Fetch the palette and the home screen shortly after the first paint, so opening them
+  // later is instant.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void loadCommandPalette();
+      void loadHome();
+    }, 1500);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     if (activeApp) {
@@ -71,7 +88,9 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <Home onOpenPalette={() => setPaletteOpen(true)} />
+              <Suspense fallback={null}>
+                <Home onOpenPalette={() => setPaletteOpen(true)} />
+              </Suspense>
             </motion.div>
           )}
         </AnimatePresence>
@@ -79,12 +98,16 @@ export default function App() {
 
       <LauncherDown />
 
-      <CommandPalette
-        open={paletteOpen}
-        activeApp={activeApp}
-        onClose={() => setPaletteOpen(false)}
-        onReload={reload}
-      />
+      {paletteMounted && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={paletteOpen}
+            activeApp={activeApp}
+            onClose={() => setPaletteOpen(false)}
+            onReload={reload}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

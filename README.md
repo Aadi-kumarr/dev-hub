@@ -48,6 +48,7 @@ nothing is shared with the other apps.
 | Nivesh UI  | 5173  | http://localhost:5173  |
 | Nivesh API | 8000  | Used by the Nivesh UI  |
 | Throttle   | 8600  | http://localhost:8600  |
+| Lockr      | 8700  | http://localhost:8700  |
 | MongoDB    | 27017 | Windows service        |
 | PostgreSQL | 5432  | Windows service        |
 

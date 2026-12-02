@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import {
   Command,
   ExternalLink,
+  LogOut,
   PanelLeftClose,
   PanelLeftOpen,
   RotateCw,
@@ -11,6 +12,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { apps, hub, type HubApp } from "../apps.config";
 import { useAppStatus } from "../lib/appStatus";
+import { useAuth } from "../lib/auth";
 import { StatusDot } from "./StatusDot";
 
 const STORAGE_KEY = "hub.rail.expanded";
@@ -74,6 +76,7 @@ type RailProps = {
 
 export function Rail({ activeApp, onReload, onOpenPalette }: RailProps) {
   const { statuses } = useAppStatus();
+  const { signOut } = useAuth();
   const [expanded, setExpanded] = useState(readExpanded);
 
   const toggle = () => {
@@ -145,6 +148,7 @@ export function Rail({ activeApp, onReload, onOpenPalette }: RailProps) {
         />
         <Tool icon={ExternalLink} label="Open in new tab" expanded={expanded} href={activeApp.url} />
         <Tool icon={Command} label="Commands" expanded={expanded} onClick={onOpenPalette} />
+        <Tool icon={LogOut} label="Sign out" expanded={expanded} onClick={signOut} />
         <div className="my-1 h-px shrink-0 bg-line" />
         <Tool
           icon={expanded ? PanelLeftClose : PanelLeftOpen}

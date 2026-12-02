@@ -1,21 +1,20 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/jetbrains-mono";
-import { MotionConfig } from "framer-motion";
-import { StrictMode } from "react";
+import { StrictMode, lazy } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import App from "./App";
+import { AuthGate } from "./components/AuthGate";
 import "./index.css";
-import { AppStatusProvider } from "./lib/appStatus";
+import { AuthProvider } from "./lib/auth";
+
+// The router, animation library and the app itself load after sign-in, in their own files.
+const Root = lazy(() => import("./Root"));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <MotionConfig reducedMotion="user">
-        <AppStatusProvider>
-          <App />
-        </AppStatusProvider>
-      </MotionConfig>
-    </BrowserRouter>
+    <AuthProvider>
+      <AuthGate>
+        <Root />
+      </AuthGate>
+    </AuthProvider>
   </StrictMode>,
 );

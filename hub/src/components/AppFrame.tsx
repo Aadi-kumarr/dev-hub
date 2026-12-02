@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { PlugZap, RotateCw } from "lucide-react";
 import { useState, type CSSProperties } from "react";
-import type { HubApp } from "../apps.config";
+import { hosted, type HubApp } from "../apps.config";
 import { useAppStatus } from "../lib/appStatus";
 
 function Loading({ app }: { app: HubApp }) {
@@ -34,8 +34,14 @@ function Offline({ app }: { app: HubApp }) {
         </span>
         <h2 className="mt-5 text-xl font-semibold tracking-tight">{app.name} isn't running</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Nothing answered on <span className="numeric text-fg">port {app.port}</span>. The{" "}
-          <span className="numeric text-fg">logs</span> folder next to start-all.bat shows why.
+          {hosted ? (
+            <>It may still be waking up. Free hosting puts idle apps to sleep, so the first request can take up to a minute.</>
+          ) : (
+            <>
+              Nothing answered on <span className="numeric text-fg">port {app.port}</span>. The{" "}
+              <span className="numeric text-fg">logs</span> folder next to start-all.bat shows why.
+            </>
+          )}
         </p>
         <button
           type="button"

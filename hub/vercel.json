@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/auth/:action", "destination": "/api/auth?action=:action" },
+    { "source": "/apps/fintra/:path*", "destination": "https://REPLACE-WITH-FINTRA-HOST/apps/fintra/:path*" },
+    { "source": "/apps/throttle/:path*", "destination": "https://REPLACE-WITH-THROTTLE-HOST/apps/throttle/:path*" },
+    { "source": "/apps/nivesh/:path*", "destination": "https://REPLACE-WITH-NIVESH-HOST/:path*" },
+    { "source": "/((?!api/|apps/|assets/).*)", "destination": "/index.html" }
+  ]
+}

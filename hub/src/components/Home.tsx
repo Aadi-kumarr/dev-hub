@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, LogOut } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { apps, hub, type HubApp } from "../apps.config";
+import { apps, hosted, hub, type HubApp } from "../apps.config";
 import { useAppStatus } from "../lib/appStatus";
 import { useAuth, useUser } from "../lib/auth";
 import { getMarketStatus, markets, type Market } from "../lib/markets";
@@ -84,9 +84,11 @@ function AppCard({ app, index }: { app: HubApp; index: number }) {
             <StatusDot status={status} />
             {STATUS_LABELS[status]}
           </span>
-          <span className="label">
-            Port <span className="numeric text-fg">{app.port}</span>
-          </span>
+          {!hosted && (
+            <span className="label">
+              Port <span className="numeric text-fg">{app.port}</span>
+            </span>
+          )}
         </span>
         <span className="hidden sm:block">
           <span className="key-cap">{index + 1}</span>

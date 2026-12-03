@@ -5,6 +5,7 @@ export type User = { id: string; email: string; name: string };
 type AuthState =
   | { status: "loading" }
   | { status: "signedOut" }
+  | { status: "offline" }
   | { status: "signedIn"; user: User };
 
 type AuthApi = {
@@ -12,6 +13,8 @@ type AuthApi = {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Asks the server again who is signed in. Used after the connection comes back. */
+  retry: () => void;
 };
 
 const AuthContext = createContext<AuthApi | null>(null);
@@ -35,13 +38,22 @@ async function call(path: string, body?: unknown): Promise<{ user?: User }> {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ status: "loading" });
 
-  useEffect(() => {
+  const check = useCallback(() => {
     call("me")
       .then(({ user }) => setState(user ? { status: "signedIn", user } : { status: "signedOut" }))
-      // 401 means signed out. Anything else (the login service is down) also lands on the
-      // sign-in screen, which then shows the real error when you try to sign in.
-      .catch(() => setState({ status: "signedOut" }));
+      // No status means the request never reached the server (no connection): don't pretend
+      // the session ended. Any server answer, 401 or an error, lands on the sign-in screen,
+      // which then shows the real error when you try to sign in.
+      .catch((error: { status?: number }) =>
+        setState({ status: error.status === undefined ? "offline" : "signedOut" }),
+      );
   }, []);
+
+  useEffect(() => {
+    check();
+    window.addEventListener("online", check);
+    return () => window.removeEventListener("online", check);
+  }, [check]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     const { user } = await call("login", { email, password });
@@ -58,7 +70,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState({ status: "signedOut" });
   }, []);
 
-  const api = useMemo(() => ({ state, signIn, signUp, signOut }), [state, signIn, signUp, signOut]);
+  const retry = useCallback(() => {
+    setState({ status: "loading" });
+    check();
+  }, [check]);
+
+  const api = useMemo(() => ({ state, signIn, signUp, signOut, retry }), [state, signIn, signUp, signOut, retry]);
   return <AuthContext.Provider value={api}>{children}</AuthContext.Provider>;
 }
 

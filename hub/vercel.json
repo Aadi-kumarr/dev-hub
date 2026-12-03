@@ -3,9 +3,9 @@
   "framework": "vite",
   "rewrites": [
     { "source": "/auth/:action", "destination": "/api/auth?action=:action" },
-    { "source": "/apps/fintra/:path*", "destination": "https://REPLACE-WITH-FINTRA-HOST/apps/fintra/:path*" },
-    { "source": "/apps/throttle/:path*", "destination": "https://REPLACE-WITH-THROTTLE-HOST/apps/throttle/:path*" },
-    { "source": "/apps/nivesh/:path*", "destination": "https://REPLACE-WITH-NIVESH-HOST/:path*" },
+    { "source": "/apps/fintra/:path*", "destination": "https://fintra-mocha.vercel.app/apps/fintra/:path*" },
+    { "source": "/apps/throttle/:path*", "destination": "https://throttle-mocha.vercel.app/apps/throttle/:path*" },
+    { "source": "/apps/nivesh/:path*", "destination": "https://nivesh-pjgg.onrender.com/:path*" },
     { "source": "/((?!api/|apps/|assets/).*)", "destination": "/index.html" }
   ]
 }

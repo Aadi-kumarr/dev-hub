@@ -12,6 +12,8 @@ export type HubApp = {
   tagline: string;
   /** What the iframe loads and the status dot pings. Use localhost, not 127.0.0.1. */
   url: string;
+  /** What the status dot pings when hosted: a small endpoint, not the page itself. */
+  probe?: string;
   port: number;
   /** Hex colour for this app's glow, active state and icon. */
   accent: string;
@@ -30,6 +32,7 @@ export const apps: HubApp[] = [
     name: "Fintra",
     tagline: "Spending, savings and cash flow, month by month.",
     url: local ? "http://localhost:3000" : "/apps/fintra",
+    probe: "/apps/fintra/api/options",
     port: 3000,
     accent: "#34d399",
     icon: Wallet,
@@ -50,6 +53,7 @@ export const apps: HubApp[] = [
     name: "Throttle",
     tagline: "Fuel fill-ups, mileage and cost per km for the Royal Enfield.",
     url: local ? "http://localhost:8600" : "/apps/throttle",
+    probe: "/apps/throttle/health",
     port: 8600,
     accent: "#f97316",
     icon: Fuel,

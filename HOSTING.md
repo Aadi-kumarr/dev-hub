@@ -39,7 +39,11 @@ Atlas M0 has **no automatic backups**. See "Backups" at the end.
 1. Create a free project. Use the region closest to you.
 2. Copy the **pooled** connection string. This is `DATABASE_URL` (it ends in `?sslmode=require`).
 
-## 3. Move your data (before anyone signs up)
+## 3. Move your data (before anyone signs up on the hosted site)
+
+The `hub` database holds the accounts. If you already created your account locally, copying
+`hub` moves it, so you sign in on the hosted site with the same email and password and stay the
+first user. Don't sign up again there.
 
 Do this now, so your first hosted account finds your data waiting.
 
@@ -48,6 +52,7 @@ MongoDB (needs the MongoDB Database Tools; run in PowerShell, with your own Atla
 ```
 mongodump --uri="mongodb://localhost:27017" --db=fintra --out=dump
 mongodump --uri="mongodb://localhost:27017" --db=nivesh --out=dump
+mongodump --uri="mongodb://localhost:27017" --db=hub --out=dump
 mongorestore --uri="<your Atlas connection string>" dump
 ```
 

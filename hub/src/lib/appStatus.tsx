@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { apps, type HubApp } from "../apps.config";
+import { apps, hosted, type HubApp } from "../apps.config";
 
 export type AppStatus = "checking" | "online" | "offline";
 
@@ -29,8 +29,9 @@ const StatusContext = createContext<StatusContextValue | null>(null);
  *  opaque to the hub, so no app data can be read this way. */
 async function isReachable(app: HubApp) {
   try {
-    await fetch(app.url, {
-      method: "HEAD",
+    // Hosted, a small GET to the app's own endpoint is more reliable than a HEAD on its page.
+    await fetch(hosted && app.probe ? app.probe : app.url, {
+      method: hosted && app.probe ? "GET" : "HEAD",
       mode: "no-cors",
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),

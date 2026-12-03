@@ -3,6 +3,8 @@
   "framework": "vite",
   "rewrites": [
     { "source": "/auth/:action", "destination": "/api/auth?action=:action" },
+    { "source": "/apps/fintra", "destination": "https://fintra-mocha.vercel.app/apps/fintra" },
+    { "source": "/apps/throttle", "destination": "https://throttle-mocha.vercel.app/apps/throttle" },
     { "source": "/apps/fintra/:path*", "destination": "https://fintra-mocha.vercel.app/apps/fintra/:path*" },
     { "source": "/apps/throttle/:path*", "destination": "https://throttle-mocha.vercel.app/apps/throttle/:path*" },
     { "source": "/apps/nivesh/:path*", "destination": "https://nivesh-pjgg.onrender.com/:path*" },
